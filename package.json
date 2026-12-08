@@ -1,0 +1,33 @@
+{
+  "name": "mamozai",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "pnpm@11.25.0",
+  "scripts": {
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "jszip": "3.10.1",
+    "leaflet": "1.9.4",
+    "lucide-react": "0.468.0",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-leaflet": "5.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.1.18",
+    "@types/geojson": "7946.0.16",
+    "@types/leaflet": "1.9.20",
+    "@types/node": "22.13.10",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "eslint": "10.16.0",
+    "eslint-config-next": "16.5.1",
+    "tailwindcss": "4.1.18",
+    "typescript": "5.8.3"
+  }
+}
