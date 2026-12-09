@@ -1,15 +1,31 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { pages } from "@/content/pages";
 
 const keyLinks = pages.filter((page) => ["region", "history", "worldwide", "education", "research", "news", "gallery", "join"].includes(page.slug));
 const allRoutes = [{ href: "/", label: "Home" }, ...pages.map((page) => ({ href: `/${page.slug}/`, label: page.navTitle }))];
 
 export function SiteShell({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const isHome = pathname === "/";
+
   return (
     <>
       <a className="skip-link" href="#main-content">Skip to main content</a>
-      <header className="site-header">
+      <header className={`site-header ${isHome ? "site-header-hero" : ""} ${scrolled || !isHome ? "site-header-scrolled" : ""}`}>
         <div className="header-inner">
           <Link className="brand" href="/" aria-label="Mamozai home">
             <Image className="brand-logo" src="/mamozai-logo-final.svg" alt="" width={280} height={66} />
